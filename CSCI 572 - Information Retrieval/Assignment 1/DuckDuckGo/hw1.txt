@@ -1,0 +1,2 @@
+Average Percent Overlap: 6.2
+Average Spearman Coefficient: -1.02

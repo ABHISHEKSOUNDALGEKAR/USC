@@ -1,0 +1,8 @@
+Observation:
+We compared Bing with Google as baseline.
+
+Average overlap: 0.00 results out of 10
+Average percent overlap: 0.00%
+Average Spearman coefficient: 0.00
+
+This indicates Bing ranks results quite differently from Google.

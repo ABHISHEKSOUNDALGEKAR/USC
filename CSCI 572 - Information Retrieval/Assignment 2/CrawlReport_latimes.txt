@@ -1,0 +1,52 @@
+CrawlReport_latimes.txt
+
+Name: Abhishek Soundalgekar
+USC ID: 2089011000
+News site crawled: latimes.com
+Number of threads: 8
+
+Fetch Statistics
+================
+# fetches attempted: 10007
+# fetches succeeded: 9926
+# fetches failed or aborted: 81
+
+Outgoing URLs:
+==============
+Total URLs extracted: 2554400
+# unique URLs extracted: 141225
+# unique URLs within News Site: 40592
+# unique URLs outside News Site: 100633
+
+Status Codes:
+=============
+200 OK: 9926
+301 Moved Permanently: 38
+302 Found: 31
+404 Not Found: 12
+
+File Sizes:
+===========
+< 1KB: 1
+1KB ~ <10KB: 3
+10KB ~ <100KB: 223
+100KB ~ <1MB: 9629
+>= 1MB: 70
+
+Content Types:
+==============
+text/html: 9926
+
+Notes
+=====
+- Definition of succeeded: count HTTP 200 only as succeeded to match rubric item 6
+- Inside versus outside: treat only URLs starting with http or https on www.latimes.com as inside; subdomains are outside
+- Redirect handling: no auto follow for 3xx; each redirect is logged in fetch_latimes.csv and the Location target is enqueued and fetched separately
+- URLs file and rubric item 5: urls_latimes.csv is written only when parsing HTML outlinks of visited pages; therefore its row count equals the sum of Outlinks in visit_latimes.csv
+- Ten thousand cap for rubric item 3: per TA guidance this run uses the 10,000 attempt cap instead of about 20,000; the report documents this choice
+- CSV integrity: all CSVs include headers; a single asynchronous writer task avoids race conditions and partial rows
+- Content types: visits are written only for 200 responses whose Content-Type starts with allowed prefixes; LATimes pages surfaced through anchors are overwhelmingly text/html which explains the single content type observed here
+- Size buckets: computed from visit_latimes.csv only; buckets are less than 1KB, 1KB to less than 10KB, 10KB to less than 100KB, 100KB to less than 1MB, at least 1MB
+- Politeness and robots: robots.txt is fetched and disallow rules for the generic user agent are enforced; a rate limiter ensures at most one request per 2000 ms; no jitter or random delay was used in this run
+- Headers and Referer: browser like headers are sent; for outlinks and redirects the Referer header is set to the parent page to reduce false 403 responses while remaining polite
+- Submission note: per TA instructions submit source code plus fetch_latimes.csv plus visit_latimes.csv plus CrawlReport_latimes.txt; do not submit urls_latimes.csv

@@ -1,0 +1,4 @@
+Across 100 queries, we compared Yahoo against Google.
+The average number of overlapping results was 0.0, with an average percent overlap of 0.0%.
+The average Spearman coefficient was 0.00, indicating the ranking similarity between the two engines.
+Based on these values, Yahoo’s results differ significantly from Google’s reference set, with relatively low overlap and inconsistent ranking alignment.

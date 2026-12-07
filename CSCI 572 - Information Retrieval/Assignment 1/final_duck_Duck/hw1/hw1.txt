@@ -1,0 +1,9 @@
+HW1: Comparing search engines (Google vs another)
+Name: Abhishek Soundalgekar
+USD ID: 2089011000
+
+Average Percent Overlap: 12.8
+Average Spearman Coefficient: -3.77
+
+Observation:
+The Spearman Rank Correlation Coefficient is a measure of whether two continuous or discrete variables are positively related or negatively related. The assignment calls for making a comparison between DuckDuckGo and Google search engines (considering Google as a baseline). The value of average percent overlap of 12.8% means that, on average, only about 1–2 results (out of the top 10) are common between DuckDuckGo and Google. On the other hand, the average Spearman rank correlation coefficient of -3.77 is negative, which means that DuckDuckGo tends to rank overlapping results in very different positions compared to Google. This demonstrates that DuckDuckGo performs significantly worse than Google in both overlap and ranking similarity.
